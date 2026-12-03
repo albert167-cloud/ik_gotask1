@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Albert Ekema Ewoko Jr . | Software Engineer</title>
+<meta name="description" content="Portfolio of Albert Ekema Ewoko Jr., a software engineer building backend and payment systems with Go.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0D0F12; --surface:#151921; --ink:#F5F5F5; --muted:#CDD1D8; --line:#2C323B; --grid:rgba(255,255,255,.04);
+  --accent:#FF7A1A; --accent-deep:#FF9640; --on-accent:#0D0F12; --panel:#080A0C; --on-panel:#F0F0F0; --ok:#3FC98A;
+  --head:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font-family:var(--body);font-size:1.02rem;line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+code{font-family:var(--mono);font-size:.88em;background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-radius:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* Header and navigation */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;max-width:1040px;margin:0 auto;flex-wrap:wrap}
+.logo{font-weight:700;font-size:1.05rem;text-decoration:none;letter-spacing:-.01em}
+.logo span{display:inline-block;width:12px;height:12px;background:var(--accent);margin-right:10px;border-radius:2px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{font-family:var(--mono);font-size:.84rem;text-decoration:none;color:var(--muted);padding:6px 12px;border-radius:3px;border:1px solid transparent}
+nav a:hover{color:var(--ink);border-color:var(--line)}
+body:not(:has(.view:target)) nav a[href="#home"],
+body:has(#home:target) nav a[href="#home"],
+body:has(#about:target) nav a[href="#about"],
+body:has(#skills:target) nav a[href="#skills"],
+body:has(#work:target) nav a[href="#work"],
+body:has(#goals:target) nav a[href="#goals"],
+body:has(#contact:target) nav a[href="#contact"]{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+
+/* Page switching: only the targeted page shows, Home by default */
+main{flex:1}
+.view{display:none;scroll-margin-top:90px}
+.view:target{display:block}
+main:not(:has(.view:target)) #home{display:block}
+
+.page-head{padding:56px 0 0}
+.page-head h1{font-weight:700;font-size:clamp(2rem,4.6vw,3rem);letter-spacing:-.03em;line-height:1.08;margin:0;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.page-head p{color:var(--muted);margin:16px 0 0;max-width:60ch}
+.page-body{padding:36px 0 80px}
+
+/* Home */
+.hero{padding:80px 0 48px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.82rem;color:var(--muted);margin:0 0 22px;border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:3px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+h1.name{font-weight:700;font-size:clamp(2.5rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.04em;margin:0 0 20px}
+.role{font-family:var(--mono);font-weight:500;font-size:clamp(.95rem,1.8vw,1.1rem);margin:0 0 22px;color:var(--accent)}
+.lede{max-width:54ch;color:var(--muted);margin:0 0 32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:3px;font-weight:600;text-decoration:none;font-size:.95rem;border:1px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn.ghost{color:var(--ink);border-color:var(--ink);background:transparent}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.term{background:var(--panel);color:var(--on-panel);border-radius:4px;font-family:var(--mono);font-size:.83rem;line-height:1.7;overflow:hidden;border:1px solid var(--line)}
+.term-top{display:flex;gap:7px;padding:11px 16px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
+.term-top b{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}
+.term-body{padding:18px 18px 22px;overflow-x:auto}
+.term-body p{margin:0;white-space:pre;max-width:none}
+.c-dim{color:#7F93A8}.c-g{color:#5FD3A0}.c-y{color:#F0B95A}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding:0 0 88px}
+.links a{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:18px 20px}
+.links a:hover{border-color:var(--accent)}
+.links strong{display:block;font-size:1.05rem;margin-bottom:2px}
+.links span{color:var(--muted);font-size:.92rem}
+
+p{margin:0 0 18px;max-width:66ch}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0}
+.skill h3{font-family:var(--mono);font-weight:500;font-size:.88rem;margin:0;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--bg);border-radius:4px 4px 0 0}
+.skill ul{margin:0;padding:16px 20px 18px 38px;color:var(--muted)}
+.skill li{margin-bottom:5px}
+
+/* Work */
+.project{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:32px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px}
+.project h3{font-size:1.5rem;margin:0 0 6px;letter-spacing:-.02em}
+.tag{font-family:var(--mono);font-size:.82rem;color:var(--accent);margin:0 0 18px}
+.project ul{margin:0 0 6px;padding-left:20px}
+.project li{margin-bottom:8px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;margin:0;padding:0;list-style:none}
+.project .stack li{font-family:var(--mono);font-size:.8rem;border:1px solid var(--line);background:var(--bg);padding:4px 10px;border-radius:3px;margin:0}
+.side{border-left:1px solid var(--line);padding-left:32px}
+.side h4{font-family:var(--mono);font-weight:500;font-size:.85rem;color:var(--muted);margin:0 0 12px}
+
+/* Goals */
+.interests{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:52px}
+.interest{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:22px}
+.interest h3{font-size:1.1rem;margin:0 0 8px}
+.interest p{color:var(--muted);margin:0}
+h2{font-weight:700;font-size:1.5rem;letter-spacing:-.02em;margin:0 0 26px}
+.goals{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:6px}
+.goals li{position:relative;padding:0 0 28px 30px}
+.goals li:last-child{padding-bottom:0}
+.goals li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:2px;background:var(--bg);border:3px solid var(--accent)}
+.goals li:first-child::before{background:var(--accent)}
+.goals h3{font-size:1.15rem;margin:0 0 4px}
+.goals .when{font-family:var(--mono);font-size:.8rem;color:var(--accent);display:block;margin-bottom:6px}
+.goals p{margin:0;color:var(--muted)}
+
+/* Contact */
+.contact-card{background:var(--panel);color:var(--on-panel);border:1px solid var(--line);border-radius:4px;padding:36px}
+.contact-card p{color:#AFC0D1}
+.contact-card .btn.primary{background:#fff;border-color:#fff;color:#0F1B2A}
+.contact-card .btn.primary:hover{background:#DCE6F0;border-color:#DCE6F0}
+.contact-card .btn.ghost{color:#fff;border-color:#5C7186}
+.contact-card .btn.ghost:hover{background:#fff;color:#0F1B2A;border-color:#fff}
+
+footer{padding:22px 0;font-family:var(--mono);font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);background:var(--surface)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Orange for hierarchy (titles and headings), white for small text */
+h1,h2,h3,h4,.logo,.links strong,.page-head h1,h1.name{color:var(--accent)}
+.page-head h1{border-bottom-color:var(--accent)}
+.role,.tag,.goals .when{color:var(--ink)}
+.skill h3,.side h4{color:var(--accent)}
+.side h4{font-weight:600}
+.logo span{background:var(--accent)}
+.c-dim{color:#B8BEC7}
+.contact-card p{color:#F0F0F0}
+.contact-card .btn.primary{background:var(--accent);border-color:var(--accent);color:#0D0F12}
+.contact-card .btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.contact-card .btn.ghost{border-color:#F5F5F5}
+.term-top b:nth-child(1){background:#FF5F57}.term-top b:nth-child(2){background:#FEBC2E}.term-top b:nth-child(3){background:#28C840}
+
+@media (max-width:820px){
+  .hero{padding:44px 0 36px}
+  .hero-grid,.project{grid-template-columns:1fr;gap:32px}
+  .project{padding:22px}
+  .side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:22px}
+  .contact-card{padding:24px}
+  .page-head{padding:40px 0 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#home"><span></span>PORTFOLIO.</a>
+    <nav aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#goals">Goals</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME PAGE -->
+  <div class="view" id="home">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="status"><i></i>Open to internships, junior roles and collaborations</p>
+          <h1 class="name">Albert Ekema Ewoko Jr.</h1>
+          <p class="role">Software engineer, backend and payment systems</p>
+          <p class="lede">I build reliable software that moves data and money safely. I work mainly in Go, and I care about clean APIs, protected credentials and code that other developers can read.</p>
+          <div class="btns">
+            <a class="btn primary" href="#work">See my work</a>
+            <a class="btn ghost" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <div class="term" aria-label="Example of the payments API I built">
+          <div class="term-top"><b></b><b></b><b></b></div>
+          <div class="term-body">
+            <p><span class="c-dim"># start a mobile money collection</span></p>
+            <p><span class="c-y">POST</span> /transaction</p>
+            <p>{</p>
+            <p>  "mobile_money_number": "…",</p>
+            <p>  "amount": 500,</p>
+            <p>  "description": "Order payment"</p>
+            <p>}</p>
+            <p> </p>
+            <p><span class="c-dim"># check whether it went through</span></p>
+            <p><span class="c-g">GET</span>  /transaction/:reference</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap links">
+      <a href="#about"><strong>About</strong><span>Who I am and how I work</span></a>
+      <a href="#skills"><strong>Skills</strong><span>Languages and tools</span></a>
+      <a href="#work"><strong>Work</strong><span>My payments API project</span></a>
+      <a href="#goals"><strong>Goals</strong><span>Interests and career plans</span></a>
+    </div>
+  </div>
+
+  <!-- ABOUT PAGE -->
+  <div class="view" id="about">
+    <div class="wrap">
+      <div class="page-head">
+        <h1>About me</h1>
+        <p>A software engineer focused on backend and payment systems.</p>
+      </div>
+      <div class="page-body">
+        <p>I’m Albert, a software engineer who enjoys turning a clear problem into working, well-organised code. My focus is backend development: designing REST APIs, connecting to third-party services and handling the details that make software safe to run in production.</p>
+        <p>I’ve built a mobile money payment service in Go that talks to the Campay API, so I know the practical side of payments: validating input, generating unique references, handling provider errors and keeping API keys out of source code.</p>
+        <p>I like learning in public, writing code that explains itself, and working with people who care about getting the small things right.</p>
+        <div class="btns"><a class="btn primary" href="#work">See my work</a><a class="btn ghost" href="#contact">Contact me</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS PAGE -->
+  <div class="view" id="skills">
+    <div class="wrap">
+      <div class="page-head">
+        <h1>Skills</h1>
+        <p>The languages, practices and tools I use to build software.</p>
+      </div>
+      <div class="page-body">
+        <div class="skills">
+          <div class="skill">
+            <h3>Languages and frameworks</h3>
+            <ul><li>Go</li><li>Gin web framework</li><li>HTML and CSS</li><li>JSON and REST design</li></ul>
+          </div>
+          <div class="skill">
+            <h3>Backend practices</h3>
+            <ul><li>Input validation</li><li>HTTP clients with timeouts</li><li>Third-party API integration</li><li>Error handling and logging</li></ul>
+          </div>
+          <div class="skill">
+            <h3>Tooling and security</h3>
+            <ul><li>Git and GitHub</li><li>Environment variables with .env</li><li>Secrets kept out of source code</li><li>Command line workflows</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORK PAGE -->
+  <div class="view" id="work">
+    <div class="wrap">
+      <div class="page-head">
+        <h1>Work</h1>
+        <p>Selected projects I’ve built.</p>
+      </div>
+      <div class="page-body">
+        <article class="project">
+          <div>
+            <h3>Mobile Money Payment API</h3>
+            <p class="tag">Go · Gin · Campay</p>
+            <p>A small web service that lets an app collect payments through mobile money. A client sends a phone number, an amount and a description, and the service starts the transaction with Campay and lets the client check its final status.</p>
+            <ul>
+              <li>Validates every request and rejects missing or invalid fields with a clear error.</li>
+              <li>Cleans phone numbers and creates a unique external reference for each payment.</li>
+              <li>Loads the API key from a <code>.env</code> file, so no secret is stored in the code or logged.</li>
+              <li>Sets a 15-second timeout on provider calls and returns the provider’s own errors to the caller.</li>
+            </ul>
+          </div>
+          <div class="side">
+            <h4>Built with</h4>
+            <ul class="stack"><li>Go</li><li>Gin</li><li>godotenv</li><li>net/http</li><li>Campay API</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- GOALS PAGE -->
+  <div class="view" id="goals">
+    <div class="wrap">
+      <div class="page-head">
+        <h1>Career interests and goals</h1>
+        <p>What I want to build and where I’m heading.</p>
+      </div>
+      <div class="page-body">
+        <div class="interests">
+          <div class="interest"><h3>Backend engineering</h3><p>Designing APIs and services that stay fast, secure and easy to maintain as they grow.</p></div>
+          <div class="interest"><h3>Fintech and mobile money</h3><p>Building payment tools that make it simple for people and small businesses to send, receive and track money.</p></div>
+          <div class="interest"><h3>Secure software</h3><p>Treating credentials, validation and error handling as part of the design from the first commit.</p></div>
+        </div>
+        <h2>Where I’m heading</h2>
+        <ol class="goals">
+          <li><span class="when">Now</span><h3>Join a team and ship real code</h3><p>Land a software engineering role or internship where I can learn from experienced engineers and contribute to production systems.</p></li>
+          <li><span class="when">Next</span><h3>Grow into a strong backend engineer</h3><p>Deepen my work in Go, databases, testing, cloud deployment and system design.</p></li>
+          <li><span class="when">Long term</span><h3>Build financial technology for my community</h3><p>Lead engineering on products that make digital payments reliable and accessible, and mentor developers who are starting out.</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT PAGE -->
+  <div class="view" id="contact">
+    <div class="wrap">
+      <div class="page-head">
+        <h1>Contact</h1>
+        <p>Have a role, a project or a question? Send me a message.</p>
+      </div>
+      <div class="page-body">
+        <div class="contact-card">
+          <p>I’m looking for opportunities to build backend and payment software with a team that values clean code. I’ll get back to you as soon as I can.</p>
+          <div class="btns">
+            <a class="btn primary" href="mailto:ekemalbert22@gmail.com">Email me</a>
+            <a class="btn ghost" href="https://github.com/albert167-cloud">GitHub</a>
+            <a class="btn ghost" href="https://www.linkedin.com/in/your-username">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Albert Ekema Ewoko Jr.</span>
+    <span>Built with HTML and CSS</span>
+  </div>
+</footer>
+
+</body>
+</html>

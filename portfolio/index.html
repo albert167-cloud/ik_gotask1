@@ -9,6 +9,34 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<style>
+/* Contact page layout (kept here so it works even with an older style.css) */
+.contact-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:start}
+.contact-info,.contact-form{background:var(--surface,#151921);border:1px solid var(--line,#2C323B);border-radius:4px;padding:36px}
+.contact-info h2,.contact-form h2{font-size:1.4rem;margin:0 0 16px}
+.contact-info p{color:var(--muted,#CDD1D8);margin:0 0 28px;max-width:46ch}
+.contact-links{list-style:none;margin:0;padding:0}
+.contact-links li{display:flex;flex-direction:column;gap:4px;padding:16px 0;border-top:1px solid var(--line,#2C323B)}
+.contact-links span{font-family:var(--mono,monospace);font-size:.8rem;color:var(--muted,#CDD1D8)}
+.contact-links a{color:var(--ink,#F5F5F5);text-decoration:none;font-weight:500;word-break:break-word}
+.contact-links a:hover{color:var(--accent,#FF7A1A);text-decoration:underline}
+.contact-form .field{display:grid;gap:8px;margin:0 0 24px}
+.contact-form label{font-family:var(--mono,monospace);font-size:.85rem;font-weight:500;color:var(--ink,#F5F5F5)}
+.contact-form input,.contact-form textarea{display:block;width:100%;font:inherit;font-size:1rem;color:var(--ink,#F5F5F5);background:var(--bg,#0D0F12);border:1px solid var(--line,#2C323B);border-radius:3px;padding:13px 14px}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--muted,#CDD1D8);opacity:.6}
+.contact-form textarea{min-height:160px;resize:vertical;line-height:1.5}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--accent,#FF7A1A);box-shadow:0 0 0 3px rgba(255,122,26,.25)}
+.contact-form .form-msg{min-height:1.5em;margin:0 0 20px;font-size:.95rem}
+.contact-form .form-msg.error{color:#FFB38A}
+.contact-form .form-msg.ok{color:#8FE3B5}
+.contact-form .btn{cursor:pointer;font:inherit;font-weight:600;padding:13px 28px}
+@media (max-width:820px){
+  .contact-layout{grid-template-columns:1fr;gap:20px}
+  .contact-info,.contact-form{padding:24px}
+  .contact-form .btn{width:100%}
+}
+</style>
 </head>
 <body>
 
@@ -23,6 +51,7 @@
       <a href="#goals">Goals</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button id="theme-toggle" type="button" aria-pressed="false">Light mode</button>
   </div>
 </header>
 
@@ -34,8 +63,9 @@
       <div class="wrap hero-grid">
         <div>
           <p class="status"><i></i>Open to internships, junior roles and collaborations</p>
+          <p class="greeting" id="greeting"></p>
           <h1 class="name">Albert Ekema Ewoko Jr.</h1>
-          <p class="role">Software engineer, backend and payment systems</p>
+          <p class="role"><span id="typed">Software engineer</span><span class="cursor" aria-hidden="true"></span></p>
           <p class="lede">I build reliable software that moves data and money safely. I work mainly in Go, and I care about clean APIs, protected credentials and code that other developers can read.</p>
           <div class="btns">
             <a class="btn primary" href="#work">See my work</a>
@@ -91,7 +121,10 @@
         <p>The languages, practices and tools I use to build software.</p>
       </div>
       <div class="page-body">
-        <div class="skills">
+        <label class="visually-hidden" for="skill-search" style="position:absolute;left:-9999px">Search skills</label>
+        <input class="search" id="skill-search" type="search" placeholder="Search my skills, e.g. Go or Git">
+        <p class="empty" id="skill-empty" hidden>No matching skills found.</p>
+        <div class="skills" id="skills-list">
           <div class="skill">
             <h3>Languages and frameworks</h3>
             <ul><li>Go</li><li>Gin web framework</li><li>HTML and CSS</li><li>JSON and REST design</li></ul>
@@ -117,6 +150,7 @@
         <p>Selected projects I’ve built.</p>
       </div>
       <div class="page-body">
+        <div id="projects">
         <article class="project">
           <div>
             <h3>Mobile Money Payment API</h3>
@@ -134,6 +168,11 @@
             <ul class="stack"><li>Go</li><li>Gin</li><li>godotenv</li><li>net/http</li><li>Campay API</li></ul>
           </div>
         </article>
+        </div>
+        <div id="repos-wrap" hidden>
+          <h2>Latest on GitHub</h2>
+          <div class="skills" id="repos"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -169,13 +208,38 @@
         <p>Have a role, a project or a question? Send me a message.</p>
       </div>
       <div class="page-body">
-        <div class="contact-card">
-          <p>I’m looking for opportunities to build backend and payment software with a team that values clean code. I’ll get back to you as soon as I can.</p>
-          <div class="btns">
-            <a class="btn primary" href="mailto:your-email@example.com">Email me</a>
-            <a class="btn ghost" href="https://github.com/your-username">GitHub</a>
-            <a class="btn ghost" href="https://www.linkedin.com/in/your-username">LinkedIn</a>
-          </div>
+        <div class="contact-layout">
+
+          <!-- Left: who I am and direct links -->
+          <aside class="contact-info">
+            <h2>Let’s talk</h2>
+            <p>I’m looking for opportunities to build backend and payment software with a team that values clean code. I’ll get back to you as soon as I can.</p>
+            <ul class="contact-links">
+              <li><span>Email</span><a href="mailto:your-email@example.com" data-email-text>your-email@example.com</a></li>
+              <li><span>GitHub</span><a href="https://github.com/your-username" data-github data-link-text>github.com/your-username</a></li>
+              <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/your-username" data-linkedin data-link-text>linkedin.com/in/your-username</a></li>
+            </ul>
+          </aside>
+
+          <!-- Right: the message form -->
+          <form class="contact-form" id="contact-form" novalidate>
+            <h2>Send a message</h2>
+            <div class="field">
+              <label for="c-name">Your name</label>
+              <input id="c-name" name="name" type="text" autocomplete="name" placeholder="e.g. Jane Doe">
+            </div>
+            <div class="field">
+              <label for="c-email">Your email</label>
+              <input id="c-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="c-message">Message</label>
+              <textarea id="c-message" name="message" rows="6" placeholder="Tell me about the role or project…"></textarea>
+            </div>
+            <p class="form-msg" id="form-msg" role="status"></p>
+            <button class="btn primary" type="submit">Send message</button>
+          </form>
+
         </div>
       </div>
     </div>
@@ -185,8 +249,8 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Albert Ekema Ewoko Jr.</span>
-    <span>Built with HTML and CSS</span>
+    <span>© <span id="year">2026</span> Albert Ekema Ewoko Jr.</span>
+    <span>Built with HTML, CSS and JavaScript</span>
   </div>
 </footer>
 
